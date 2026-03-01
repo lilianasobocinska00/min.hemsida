@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<title>Min Interaktiva JavaScript-App</title>
+
+<style>
+  body{
+    font-family: system-ui, Arial, sans-serif;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    color:#333;
+    text-align:center;
+    padding:30px;
+  }
+
+  h1{
+    color:white;
+  }
+
+  .card{
+    background:white;
+    padding:20px;
+    margin:20px auto;
+    width:320px;
+    border-radius:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    transition:transform .2s;
+  }
+
+  .card:hover{
+    transform:translateY(-3px);
+  }
+
+  button{
+    padding:8px 16px;
+    margin:6px;
+    border:none;
+    border-radius:8px;
+    background:#667eea;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.2s;
+  }
+
+  button:hover{
+    background:#5a67d8;
+    transform:scale(1.05);
+  }
+
+  button:active{
+    transform:scale(0.95);
+  }
+
+  input{
+    padding:6px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    width:80px;
+    text-align:center;
+  }
+
+  .big{
+    font-size:28px;
+    font-weight:bold;
+    margin:10px 0;
+  }
+
+</style>
+</head>
+
+<body>
+
+<h1>Min Interaktiva JavaScript-App</h1>
+
+<div class="card">
+<h2>Räknare</h2>
+<div id="count" class="big">0</div>
+<button id="plus">+1</button>
+<button id="minus">-1</button>
+<button id="reset">Reset</button>
+</div>
+
+<div class="card">
+<h2>Slumptal</h2>
+<div id="random" class="big">?</div>
+<button id="roll">Generera tal</button>
+</div>
+
+<div class="card">
+<h2>Gissa talet (1–10)</h2>
+<input id="guessInput" type="number" min="1" max="10">
+<button id="guessBtn">Gissa</button>
+<p id="result"></p>
+</div>
+
+<script>
+
+// ===== RÄKNARE =====
+let count = 0;
+const countText = document.querySelector("#count");
+
+function updateCount(){
+  countText.textContent = count;
+}
+
+document.querySelector("#plus").addEventListener("click", ()=>{
+  count++;
+  updateCount();
+});
+
+document.querySelector("#minus").addEventListener("click", ()=>{
+  count--;
+  updateCount();
+});
+
+document.querySelector("#reset").addEventListener("click", ()=>{
+  count = 0;
+  updateCount();
+});
+
+
+// ===== SLUMPTAL =====
+document.querySelector("#roll").addEventListener("click", ()=>{
+  const number = Math.floor(Math.random()*100)+1;
+  document.querySelector("#random").textContent = number;
+});
+
+
+// ===== GISSA SPEL =====
+let secret = Math.floor(Math.random()*10)+1;
+
+document.querySelector("#guessBtn").addEventListener("click", ()=>{
+  const guess = Number(document.querySelector("#guessInput").value);
+  const result = document.querySelector("#result");
+
+  if(!guess){
+    result.textContent = "Skriv ett tal!";
+  }
+  else if(guess === secret){
+    result.textContent = "Rätt! Jag tänker på ett nytt tal…";
+    secret = Math.floor(Math.random()*10)+1;
+  }
+  else if(guess < secret){
+    result.textContent = "För lågt!";
+  }
+  else{
+    result.textContent = "För högt!";
+  }
+});
+
+</script>
+
+</body>
+</html>
